@@ -56,3 +56,11 @@ Supprimer le secret de l'historique Git ne suffirait pas. Il faudrait également
 ## 7. Conclusion
 
 Le dépôt nécessite un nettoyage de son historique, l'exclusion des fichiers sensibles et générés, une amélioration de la validation des données et l'ajout d'une documentation de base avant sa publication.
+
+### Imprécision des calculs financiers dans `src/Panier.java`
+
+**Problème constaté :** La classe `Panier` utilise le type `double` pour calculer le montant TTC. Ce type peut produire des imprécisions lors des calculs décimaux. Par exemple, l'exécution du programme affiche `18.599999999999998` au lieu de `18.6`.
+
+**Conséquence :** Ces imprécisions peuvent entraîner des erreurs dans les montants financiers affichés ou enregistrés.
+
+**Action recommandée :** Remplacer le type `double` par `BigDecimal` pour effectuer les calculs financiers avec une meilleure précision. Utiliser notamment `BigDecimal` avec `RoundingMode` pour maîtriser les règles d'arrondi.
