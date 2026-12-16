@@ -1,28 +1,43 @@
-ï»¿# Journal du TP06 â€” Reprendre un dÃ©pÃ´t et livrer une version
+# Journal du TP06 — Reprendre un dépôt et livrer une version
 
-## J1 â€” Audit du dÃ©pÃ´t
+## J1 — Audit du dépôt
 
-### CrÃ©ation du dÃ©pÃ´t
-- DÃ©pÃ´t : inventaire-legacy
+### Création du dépôt
+- Dépôt : inventaire-legacy
 - Branche principale : main
 - Hash du premier commit : 10983154d5d49638e3b5c616e51aa7ed6510ca75
 
 ### Audit initial
 - Identification du fichier sensible `.env`.
-- Identification des fichiers gÃ©nÃ©rÃ©s : `target/Panier.class` et `.depot`.
+- Identification des fichiers générés : `target/Panier.class` et `.depot`.
 - Identification de la sauvegarde `src/Panier.java.bak`.
-- Identification des amÃ©liorations nÃ©cessaires dans `Stock.java` et `Panier.java`.
-- RÃ©daction du fichier `AUDIT.md`.
+- Identification des améliorations nécessaires dans `Stock.java` et `Panier.java`.
+- Rédaction du fichier `AUDIT.md`.
 
 ### Nettoyage de l'historique
-Ã€ rÃ©aliser : suppression de `.env` de tout l'historique Git et prÃ©vention de sa rÃ©introduction.
+À réaliser : suppression de `.env` de tout l'historique Git et prévention de sa réintroduction.
 
 ### Nettoyage de l'historique Git
-- Outil utilisÃ© : git-filter-repo 2.47.0.
-- OpÃ©ration : suppression de `.env` de toutes les branches et de tous les commits.
-- RÃ©sultat : 11 commits traitÃ©s.
-- VÃ©rification : `git log --all --oneline -- .env` ne retourne aucun rÃ©sultat.
-- VÃ©rification : `.env` n'existe plus dans le dossier de travail.
+- Outil utilisé : git-filter-repo 2.47.0.
+- Opération : suppression de `.env` de toutes les branches et de tous les commits.
+- Résultat : 11 commits traités.
+- Vérification : `git log --all --oneline -- .env` ne retourne aucun résultat.
+- Vérification : `.env` n'existe plus dans le dossier de travail.
 - Protection : `.gitignore` exclut `.env` et `.env.*`.
-- ModÃ¨le fourni : `.env.example`, sans valeur confidentielle.
-- Les branches main, arrondi, nouvelle-tva et test-marc ont Ã©tÃ© conservÃ©es.
+- Modèle fourni : `.env.example`, sans valeur confidentielle.
+- Les branches main, arrondi, nouvelle-tva et test-marc ont été conservées.
+
+### Prédiction du conflit Git — 16/12/2026 22:18
+
+**Branches examinées :**
+- arrondi : conserve une TVA de 20 % et ajoute un arrondi à deux décimales avec Math.round.
+- nouvelle-tva : remplace le taux de TVA de 20 % par 5,5 %, sans arrondi explicite.
+
+**Conflit prévu :**
+Les deux branches modifient la méthode totalTtc() dans src/Panier.java. Un conflit est donc probable lors de leur intégration dans main, qui utilise désormais BigDecimal.
+
+**Décision envisagée :**
+Conserver BigDecimal et intégrer un arrondi à deux décimales avec RoundingMode.HALF_UP. Maintenir le taux de TVA de 20 % tant qu'aucune exigence métier ne justifie le taux de 5,5 %.
+
+**Justification :**
+Le taux de 20 % est celui déjà utilisé et documenté dans le projet. La branche nouvelle-tva ne fournit pas de justification au changement de taux. Il faut également éviter de réintroduire double dans les calculs financiers.
