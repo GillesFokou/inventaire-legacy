@@ -16,3 +16,13 @@
 
 ### Nettoyage de l'historique
 À réaliser : suppression de `.env` de tout l'historique Git et prévention de sa réintroduction.
+
+### Nettoyage de l'historique Git
+- Outil utilisé : git-filter-repo 2.47.0.
+- Opération : suppression de `.env` de toutes les branches et de tous les commits.
+- Résultat : 11 commits traités.
+- Vérification : `git log --all --oneline -- .env` ne retourne aucun résultat.
+- Vérification : `.env` n'existe plus dans le dossier de travail.
+- Protection : `.gitignore` exclut `.env` et `.env.*`.
+- Modèle fourni : `.env.example`, sans valeur confidentielle.
+- Les branches main, arrondi, nouvelle-tva et test-marc ont été conservées.
