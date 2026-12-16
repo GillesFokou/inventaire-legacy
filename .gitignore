@@ -1,0 +1,14 @@
+﻿# Fichiers sensibles
+.env
+.env.*
+
+# Exception : modèle sans secret
+!.env.example
+
+# Fichiers compilés
+target/
+*.class
+
+# Fichiers temporaires
+*.bak
+.depot
